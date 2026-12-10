@@ -1,0 +1,218 @@
+import java.util.Scanner;
+
+public class SectionA {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static int[] readArray() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        return arr;
+    }
+
+    static void traversal() {
+        int[] arr = readArray();
+
+        System.out.println("Array elements:");
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+        System.out.println();
+    }
+
+    static void sum() {
+        int[] arr = readArray();
+        int total = 0;
+
+        for (int x : arr) {
+            total += x;
+        }
+
+        System.out.println("Sum: " + total);
+    }
+
+    static void average() {
+        int[] arr = readArray();
+
+        if (arr.length == 0) {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        int total = 0;
+
+        for (int x : arr) {
+            total += x;
+        }
+
+        double avg = (double) total / arr.length;
+        System.out.println("Average: " + avg);
+    }
+
+    static void maximum() {
+        int[] arr = readArray();
+
+        if (arr.length == 0) {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        int max = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+        }
+
+        System.out.println("Maximum: " + max);
+    }
+
+    static void minimum() {
+        int[] arr = readArray();
+
+        if (arr.length == 0) {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        int min = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println("Minimum: " + min);
+    }
+
+    static void countEvenOdd() {
+        int[] arr = readArray();
+        int even = 0;
+        int odd = 0;
+
+        for (int x : arr) {
+            if (x % 2 == 0) {
+                even++;
+            } else {
+                odd++;
+            }
+        }
+
+        System.out.println("Even count: " + even);
+        System.out.println("Odd count: " + odd);
+    }
+
+    static void search() {
+        int[] arr = readArray();
+
+        System.out.print("Enter target K: ");
+        int k = sc.nextInt();
+
+        boolean found = false;
+
+        for (int x : arr) {
+            if (x == k) {
+                found = true;
+                break;
+            }
+        }
+
+        if (found) {
+            System.out.println("Element found");
+        } else {
+            System.out.println("Element not found");
+        }
+    }
+
+    static void reverse() {
+        int[] arr = readArray();
+
+        int left = 0;
+        int right = arr.length - 1;
+
+        while (left < right) {
+            int temp = arr[left];
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
+        }
+
+        System.out.println("Reversed array:");
+        for (int x : arr) {
+            System.out.print(x + " ");
+        }
+        System.out.println();
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n--- SECTION A: BASIC ARRAY OPERATIONS ---");
+            System.out.println("1. Array Traversal");
+            System.out.println("2. Sum of Array Elements");
+            System.out.println("3. Average of Array Elements");
+            System.out.println("4. Maximum Element");
+            System.out.println("5. Minimum Element");
+            System.out.println("6. Count Even and Odd Elements");
+            System.out.println("7. Search an Element");
+            System.out.println("8. Reverse an Array");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    traversal();
+                    break;
+
+                case 2:
+                    sum();
+                    break;
+
+                case 3:
+                    average();
+                    break;
+
+                case 4:
+                    maximum();
+                    break;
+
+                case 5:
+                    minimum();
+                    break;
+
+                case 6:
+                    countEvenOdd();
+                    break;
+
+                case 7:
+                    search();
+                    break;
+
+                case 8:
+                    reverse();
+                    break;
+
+                case 0:
+                    System.out.println("Program ended.");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
