@@ -1,0 +1,221 @@
+
+import java.util.Scanner;
+import java.util.Arrays;
+
+public class SectionA {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static int[] readArray() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        return arr;
+    }
+
+    static void alternateOrder() {
+        int[] arr = readArray();
+
+        System.out.println("Alternate order:");
+        for (int i = 0; i < arr.length; i += 2) {
+            System.out.print(arr[i] + " ");
+        }
+
+        for (int i = 1; i < arr.length; i += 2) {
+            System.out.print(arr[i] + " ");
+        }
+        System.out.println();
+    }
+
+    static void swapFirstLast() {
+        int[] arr = readArray();
+
+        if (arr.length < 2) {
+            System.out.println("At least two elements are required");
+            return;
+        }
+
+        int temp = arr[0];
+        arr[0] = arr[arr.length - 1];
+        arr[arr.length - 1] = temp;
+
+        System.out.println("Updated array: " + Arrays.toString(arr));
+    }
+
+    static void countPositiveNegativeZero() {
+        int[] arr = readArray();
+
+        int positive = 0;
+        int negative = 0;
+        int zero = 0;
+
+        for (int x : arr) {
+            if (x > 0) {
+                positive++;
+            } else if (x < 0) {
+                negative++;
+            } else {
+                zero++;
+            }
+        }
+
+        System.out.println("Positive count: " + positive);
+        System.out.println("Negative count: " + negative);
+        System.out.println("Zero count: " + zero);
+    }
+
+    static void findAllIndices() {
+        int[] arr = readArray();
+
+        System.out.print("Enter target K: ");
+        int k = sc.nextInt();
+
+        boolean found = false;
+
+        System.out.println("Indices:");
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] == k) {
+                System.out.print(i + " ");
+                found = true;
+            }
+        }
+
+        if (!found) {
+            System.out.println("Element not found");
+        } else {
+            System.out.println();
+        }
+    }
+
+    static void checkSorted() {
+        int[] arr = readArray();
+        boolean sorted = true;
+
+        for (int i = 0; i < arr.length - 1; i++) {
+            if (arr[i] > arr[i + 1]) {
+                sorted = false;
+                break;
+            }
+        }
+
+        System.out.println(sorted ? "Array is sorted in ascending order"
+                                  : "Array is not sorted");
+    }
+
+    static void copyArray() {
+        int[] arr = readArray();
+        int[] copy = new int[arr.length];
+
+        for (int i = 0; i < arr.length; i++) {
+            copy[i] = arr[i];
+        }
+
+        System.out.println("Original array: " + Arrays.toString(arr));
+        System.out.println("Copied array: " + Arrays.toString(copy));
+    }
+
+    static void replaceNegative() {
+        int[] arr = readArray();
+
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] < 0) {
+                arr[i] = 0;
+            }
+        }
+
+        System.out.println("Updated array: " + Arrays.toString(arr));
+    }
+
+    static void differenceMaxMin() {
+        int[] arr = readArray();
+
+        if (arr.length == 0) {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        int max = arr[0];
+        int min = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            if (arr[i] > max) {
+                max = arr[i];
+            }
+
+            if (arr[i] < min) {
+                min = arr[i];
+            }
+        }
+
+        System.out.println("Maximum: " + max);
+        System.out.println("Minimum: " + min);
+        System.out.println("Difference: " + ((long) max - min));
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n--- SECTION A: BASIC ARRAY MANIPULATION ---");
+            System.out.println("1. Print Array in Alternate Order");
+            System.out.println("2. Swap First and Last Elements");
+            System.out.println("3. Count Positive, Negative and Zero");
+            System.out.println("4. Find All Indices of an Element");
+            System.out.println("5. Check Sorted Array");
+            System.out.println("6. Copy Array Elements");
+            System.out.println("7. Replace Negative Elements");
+            System.out.println("8. Difference Between Maximum and Minimum");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 1:
+                    alternateOrder();
+                    break;
+
+                case 2:
+                    swapFirstLast();
+                    break;
+
+                case 3:
+                    countPositiveNegativeZero();
+                    break;
+
+                case 4:
+                    findAllIndices();
+                    break;
+
+                case 5:
+                    checkSorted();
+                    break;
+
+                case 6:
+                    copyArray();
+                    break;
+
+                case 7:
+                    replaceNegative();
+                    break;
+
+                case 8:
+                    differenceMaxMin();
+                    break;
+
+                case 0:
+                    System.out.println("Program ended.");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
