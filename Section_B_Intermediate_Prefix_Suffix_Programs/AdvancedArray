@@ -1,0 +1,339 @@
+
+import java.util.*;
+
+public class SectionC {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static int[] readArray() {
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int[] arr = new int[n];
+
+        System.out.println("Enter array elements:");
+        for (int i = 0; i < n; i++) {
+            arr[i] = sc.nextInt();
+        }
+
+        return arr;
+    }
+
+    static void longestConsecutiveSequence() {
+        int[] arr = readArray();
+        Set<Integer> set = new HashSet<>();
+
+        for (int x : arr) {
+            set.add(x);
+        }
+
+        int longest = 0;
+
+        for (int x : set) {
+            if (!set.contains(x - 1)) {
+                int current = x;
+                int count = 1;
+
+                while (set.contains(current + 1)) {
+                    current++;
+                    count++;
+                }
+
+                longest = Math.max(longest, count);
+            }
+        }
+
+        System.out.println("Longest consecutive sequence length: " + longest);
+    }
+
+    static void subarrayWithGivenSum() {
+        int[] arr = readArray();
+
+        System.out.print("Enter target sum K: ");
+        int k = sc.nextInt();
+
+        int left = 0;
+        long sum = 0;
+        boolean found = false;
+
+        for (int right = 0; right < arr.length; right++) {
+            sum += arr[right];
+
+            while (sum > k && left <= right) {
+                sum -= arr[left];
+                left++;
+            }
+
+            if (sum == k) {
+                System.out.println("Subarray found:");
+                for (int i = left; i <= right; i++) {
+                    System.out.print(arr[i] + " ");
+                }
+                System.out.println();
+                System.out.println("Indices: " + left + " to " + right);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No subarray found");
+        }
+    }
+
+    static void maximumProductSubarray() {
+        int[] arr = readArray();
+
+        if (arr.length == 0) {
+            System.out.println("Array is empty");
+            return;
+        }
+
+        long max = arr[0];
+        long min = arr[0];
+        long result = arr[0];
+
+        for (int i = 1; i < arr.length; i++) {
+            long x = arr[i];
+
+            if (x < 0) {
+                long temp = max;
+                max = min;
+                min = temp;
+            }
+
+            max = Math.max(x, max * x);
+            min = Math.min(x, min * x);
+
+            result = Math.max(result, max);
+        }
+
+        System.out.println("Maximum product: " + result);
+    }
+
+    static void trappingRainWater() {
+        int[] arr = readArray();
+
+        int left = 0;
+        int right = arr.length - 1;
+        int leftMax = 0;
+        int rightMax = 0;
+        long water = 0;
+
+        while (left < right) {
+            if (arr[left] < 0 || arr[right] < 0) {
+                System.out.println("Heights cannot be negative");
+                return;
+            }
+
+            if (arr[left] <= arr[right]) {
+                leftMax = Math.max(leftMax, arr[left]);
+                water += leftMax - arr[left];
+                left++;
+            } else {
+                rightMax = Math.max(rightMax, arr[right]);
+                water += rightMax - arr[right];
+                right--;
+            }
+        }
+
+        System.out.println("Trapped rain water: " + water);
+    }
+
+    static void bestTimeToBuySellStock() {
+        int[] arr = readArray();
+
+        if (arr.length < 2) {
+            System.out.println("At least two prices are required");
+            return;
+        }
+
+        int minPrice = arr[0];
+        int maxProfit = 0;
+        int buyDay = 0;
+        int sellDay = 0;
+        int bestBuyDay = 0;
+
+        for (int i = 1; i < arr.length; i++) {
+            int profit = arr[i] - minPrice;
+
+            if (profit > maxProfit) {
+                maxProfit = profit;
+                buyDay = bestBuyDay;
+                sellDay = i;
+            }
+
+            if (arr[i] < minPrice) {
+                minPrice = arr[i];
+                bestBuyDay = i;
+            }
+        }
+
+        System.out.println("Maximum profit: " + maxProfit);
+
+        if (maxProfit > 0) {
+            System.out.println("Buy on day: " + buyDay);
+            System.out.println("Sell on day: " + sellDay);
+        } else {
+            System.out.println("No profit possible");
+        }
+    }
+
+    static void firstRepeatingElement() {
+        int[] arr = readArray();
+        Map<Integer, Integer> map = new HashMap<>();
+
+        for (int x : arr) {
+            map.put(x, map.getOrDefault(x, 0) + 1);
+        }
+
+        boolean found = false;
+
+        for (int x : arr) {
+            if (map.get(x) > 1) {
+                System.out.println("First repeating element: " + x);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No repeating element");
+        }
+    }
+
+    static void firstNonRepeatingElement() {
+        int[] arr = readArray();
+        Map<Integer, Integer> map = new LinkedHashMap<>();
+
+        for (int x : arr) {
+            map.put(x, map.getOrDefault(x, 0) + 1);
+        }
+
+        boolean found = false;
+
+        for (int x : arr) {
+            if (map.get(x) == 1) {
+                System.out.println("First non-repeating element: " + x);
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+            System.out.println("No non-repeating element");
+        }
+    }
+
+    static void nextGreaterElement() {
+        int[] arr = readArray();
+        int n = arr.length;
+
+        int[] result = new int[n];
+        Stack<Integer> stack = new Stack<>();
+
+        Arrays.fill(result, -1);
+
+        for (int i = n - 1; i >= 0; i--) {
+            while (!stack.isEmpty() && stack.peek() <= arr[i]) {
+                stack.pop();
+            }
+
+            if (!stack.isEmpty()) {
+                result[i] = stack.peek();
+            }
+
+            stack.push(arr[i]);
+        }
+
+        System.out.println("Next greater elements: " + Arrays.toString(result));
+    }
+
+    static void rearrangeArrayByIndex() {
+        int[] arr = readArray();
+        int n = arr.length;
+
+        boolean[] visited = new boolean[n];
+        int[] result = new int[n];
+
+        for (int i = 0; i < n; i++) {
+            if (arr[i] < 0 || arr[i] >= n || visited[i]) {
+                System.out.println("Invalid target index");
+                return;
+            }
+
+            visited[i] = true;
+        }
+
+        for (int i = 0; i < n; i++) {
+            result[arr[i]] = i;
+        }
+
+        System.out.println("Rearranged array: " + Arrays.toString(result));
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n--- SECTION C: ADVANCED ARRAY PROBLEM SOLVING ---");
+            System.out.println("17. Longest Consecutive Sequence");
+            System.out.println("18. Subarray with Given Sum");
+            System.out.println("19. Maximum Product Subarray");
+            System.out.println("20. Trapping Rain Water");
+            System.out.println("21. Best Time to Buy and Sell Stock");
+            System.out.println("22. First Repeating Element");
+            System.out.println("23. First Non-Repeating Element");
+            System.out.println("24. Next Greater Element");
+            System.out.println("25. Rearrange Array by Index");
+            System.out.println("0. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+                case 17:
+                    longestConsecutiveSequence();
+                    break;
+
+                case 18:
+                    subarrayWithGivenSum();
+                    break;
+
+                case 19:
+                    maximumProductSubarray();
+                    break;
+
+                case 20:
+                    trappingRainWater();
+                    break;
+
+                case 21:
+                    bestTimeToBuySellStock();
+                    break;
+
+                case 22:
+                    firstRepeatingElement();
+                    break;
+
+                case 23:
+                    firstNonRepeatingElement();
+                    break;
+
+                case 24:
+                    nextGreaterElement();
+                    break;
+
+                case 25:
+                    rearrangeArrayByIndex();
+                    break;
+
+                case 0:
+                    System.out.println("Program ended.");
+                    return;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+        }
+    }
+}
