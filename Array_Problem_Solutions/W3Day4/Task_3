@@ -1,0 +1,261 @@
+
+import java.util.*;
+
+public class AdvancedArrayProblems {
+
+    static int subarraysProductLessThanK(int[] arr, int k) {
+        if (k <= 1) return 0;
+        int left = 0;
+        long product = 1;
+        int count = 0;
+
+        for (int right = 0; right < arr.length; right++) {
+            product *= arr[right];
+
+            while (product >= k) {
+                product /= arr[left++];
+            }
+
+            count += right - left + 1;
+        }
+        return count;
+    }
+
+    static int maxSumRectangle(int[][] matrix) {
+        int rows = matrix.length;
+        int cols = matrix[0].length;
+        int maxSum = Integer.MIN_VALUE;
+
+        for (int left = 0; left < cols; left++) {
+            int[] temp = new int[rows];
+
+            for (int right = left; right < cols; right++) {
+                for (int i = 0; i < rows; i++)
+                    temp[i] += matrix[i][right];
+
+                int sum = 0;
+                int current = Integer.MIN_VALUE;
+
+                for (int value : temp) {
+                    sum = Math.max(value, sum + value);
+                    current = Math.max(current, sum);
+                }
+
+                maxSum = Math.max(maxSum, current);
+            }
+        }
+        return maxSum;
+    }
+
+    static double medianOfTwoArrays(int[] a, int[] b) {
+        if (a.length > b.length)
+            return medianOfTwoArrays(b, a);
+
+        int low = 0, high = a.length;
+        int n = a.length, m = b.length;
+
+        while (low <= high) {
+            int cut1 = (low + high) / 2;
+            int cut2 = (n + m + 1) / 2 - cut1;
+
+            int l1 = cut1 == 0 ? Integer.MIN_VALUE : a[cut1 - 1];
+            int l2 = cut2 == 0 ? Integer.MIN_VALUE : b[cut2 - 1];
+            int r1 = cut1 == n ? Integer.MAX_VALUE : a[cut1];
+            int r2 = cut2 == m ? Integer.MAX_VALUE : b[cut2];
+
+            if (l1 <= r2 && l2 <= r1) {
+                if ((n + m) % 2 == 0)
+                    return ((double) Math.max(l1, l2) +
+                            Math.min(r1, r2)) / 2;
+
+                return Math.max(l1, l2);
+            }
+
+            if (l1 > r2)
+                high = cut1 - 1;
+            else
+                low = cut1 + 1;
+        }
+        return -1;
+    }
+
+    static int kthLargest(int[] arr, int k) {
+        int left = 0, right = arr.length - 1;
+        int target = k - 1;
+
+        while (left <= right) {
+            int pivot = arr[right];
+            int index = left;
+
+            for (int i = left; i < right; i++) {
+                if (arr[i] > pivot) {
+                    int temp = arr[i];
+                    arr[i] = arr[index];
+                    arr[index] = temp;
+                    index++;
+                }
+            }
+
+            int temp = arr[index];
+            arr[index] = arr[right];
+            arr[right] = temp;
+
+            if (index == target)
+                return arr[index];
+            else if (index < target)
+                left = index + 1;
+            else
+                right = index - 1;
+        }
+        return -1;
+    }
+
+    static long mergeSort(int[] arr, int left, int right) {
+        if (left >= right) return 0;
+
+        int mid = (left + right) / 2;
+        long count = mergeSort(arr, left, mid);
+        count += mergeSort(arr, mid + 1, right);
+
+        int[] temp = new int[right - left + 1];
+        int i = left, j = mid + 1, k = 0;
+
+        while (i <= mid && j <= right) {
+            if (arr[i] <= arr[j])
+                temp[k++] = arr[i++];
+            else {
+                temp[k++] = arr[j++];
+                count += mid - i + 1;
+            }
+        }
+
+        while (i <= mid) temp[k++] = arr[i++];
+        while (j <= right) temp[k++] = arr[j++];
+
+        for (i = 0; i < temp.length; i++)
+            arr[left + i] = temp[i];
+
+        return count;
+    }
+
+    static int maxBitonicSubarray(int[] arr) {
+        int n = arr.length;
+        int[] inc = new int[n];
+        int[] dec = new int[n];
+
+        Arrays.fill(inc, 1);
+        Arrays.fill(dec, 1);
+
+        for (int i = 1; i < n; i++) {
+            if (arr[i] > arr[i - 1])
+                inc[i] = inc[i - 1] + 1;
+        }
+
+        for (int i = n - 2; i >= 0; i--) {
+            if (arr[i] > arr[i + 1])
+                dec[i] = dec[i + 1] + 1;
+        }
+
+        int max = 1;
+
+        for (int i = 0; i < n; i++)
+            max = Math.max(max, inc[i] + dec[i] - 1);
+
+        return max;
+    }
+
+    static int minSwaps(int[] arr, int k) {
+        int good = 0;
+
+        for (int value : arr) {
+            if (value <= k) good++;
+        }
+
+        int bad = 0;
+
+        for (int i = 0; i < good; i++) {
+            if (arr[i] > k) bad++;
+        }
+
+        int min = bad;
+
+        for (int i = good; i < arr.length; i++) {
+            if (arr[i - good] > k) bad--;
+            if (arr[i] > k) bad++;
+
+            min = Math.min(min, bad);
+        }
+
+        return min;
+    }
+
+    static int maxProfit(int[] prices) {
+        int profit = 0;
+
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > prices[i - 1])
+                profit += prices[i] - prices[i - 1];
+        }
+
+        return profit;
+    }
+
+    static int minSubarrayLength(int[] arr, int k) {
+        int left = 0, sum = 0;
+        int min = Integer.MAX_VALUE;
+
+        for (int right = 0; right < arr.length; right++) {
+            sum += arr[right];
+
+            while (sum >= k) {
+                min = Math.min(min, right - left + 1);
+                sum -= arr[left++];
+            }
+        }
+
+        return min == Integer.MAX_VALUE ? 0 : min;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("17. Subarrays Product Less Than K");
+        System.out.println(subarraysProductLessThanK(
+            new int[]{10, 5, 2, 6}, 100));
+
+        System.out.println("\n18. Maximum Sum Rectangle");
+        int[][] matrix = {
+            {1, 2, -1},
+            {-3, 4, 5},
+            {2, -1, 3}
+        };
+        System.out.println(maxSumRectangle(matrix));
+
+        System.out.println("\n19. Median of Two Sorted Arrays");
+        System.out.println(medianOfTwoArrays(
+            new int[]{1, 3}, new int[]{2}));
+
+        System.out.println("\n20. Kth Largest Element");
+        System.out.println(kthLargest(
+            new int[]{7, 10, 4, 3, 20, 15}, 3));
+
+        System.out.println("\n21. Count Inversions");
+        int[] arr = {2, 4, 1, 3, 5};
+        System.out.println(mergeSort(arr, 0, arr.length - 1));
+
+        System.out.println("\n22. Maximum Length Bitonic Subarray");
+        System.out.println(maxBitonicSubarray(
+            new int[]{12, 4, 78, 90, 45, 23}));
+
+        System.out.println("\n23. Minimum Swaps to Group Elements");
+        System.out.println(minSwaps(
+            new int[]{2, 1, 5, 6, 3}, 3));
+
+        System.out.println("\n24. Maximum Stock Profit");
+        System.out.println(maxProfit(
+            new int[]{7, 1, 5, 3, 6, 4}));
+
+        System.out.println("\n25. Minimum Length Subarray");
+        System.out.println(minSubarrayLength(
+            new int[]{2, 3, 1, 2, 4, 3}, 7));
+    }
+}
