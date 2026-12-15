@@ -10,6 +10,3 @@ Section C: Kadane's Algorithm
 7. MaximumSubarraySumAfterOneDeletion.java
 8. MaximumSumOfTwoNonOverlappingSubarrays.java
 
-Open this folder in VS Code and run each Java file separately.
-Problem 8 finds two non-empty, non-overlapping subarrays with maximum combined sum;
-their lengths are not fixed.
